@@ -6,7 +6,7 @@ import model.PengumpulanTugas;
 
 public class PengumpulanDAO {
 
-    // ================= INSERT (KUMPUL TUGAS) =================
+  
     public static void kumpulTugas(PengumpulanTugas p) {
         try {
             Connection conn = Koneksi.getConnection();
@@ -26,8 +26,7 @@ public class PengumpulanDAO {
         }
     }
 
-    // ================= UPDATE (EDIT JAWABAN SISWA) =================
-    // Method baru agar siswa bisa memperbarui jawaban yang sudah ada
+   
     public static void updateTugas(PengumpulanTugas p) {
         try {
             Connection conn = Koneksi.getConnection();
@@ -49,7 +48,7 @@ public class PengumpulanDAO {
         }
     }
 
-    // ================= SELECT (JOIN 3 TABEL) =================
+    
     public static void tampilPengumpulan() {
         try {
             Connection conn = Koneksi.getConnection();
@@ -78,7 +77,7 @@ public class PengumpulanDAO {
         }
     }
 
-    // ================= UPDATE (BERI NILAI OLEH GURU) =================
+   
     public static void beriNilai(int idPengumpulan, int nilai) {
         try {
             Connection conn = Koneksi.getConnection();

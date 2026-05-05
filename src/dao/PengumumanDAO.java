@@ -6,7 +6,7 @@ import model.Pengumuman;
 
 public class PengumumanDAO {
 
-    // ================= INSERT =================
+    
     public static boolean insertPengumuman(Pengumuman p) {
         try {
             Connection conn = Koneksi.getConnection();
@@ -19,19 +19,19 @@ public class PengumumanDAO {
             ps.setString(3, p.getIsi());
             ps.setString(4, p.getTanggal());
 
-            int rows = ps.executeUpdate(); // 🔥 WAJIB
+            int rows = ps.executeUpdate(); 
 
             System.out.println("BARIS MASUK: " + rows);
 
             return rows > 0;
 
         } catch (Exception e) {
-            e.printStackTrace(); // 🔥 BIAR ERROR JELAS
+            e.printStackTrace(); 
             return false;
         }
     }
 
-    // ================= SELECT (UNTUK GUI) =================
+   
     public static ResultSet getPengumuman() {
         try {
             Connection conn = Koneksi.getConnection();

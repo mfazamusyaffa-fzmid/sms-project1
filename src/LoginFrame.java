@@ -8,14 +8,13 @@ public class LoginFrame extends JFrame {
 
     private JTextField username;
     private JPasswordField password;
-    private float opacity = 1.0f; // Animasi gerak fadenya
-    
-    // Warna birunyaa
-    private Color startColor = new Color(0, 78, 146);    // Deep Blue
-    private Color endColor = new Color(0, 4, 40);       // Midnight Blue
-    private Color textColor = new Color(30, 41, 59);     // Slate 900
-    private Color accentColor = new Color(37, 99, 235);  // Primary Blue
-    private Color successColor = new Color(34, 197, 94); // Green Success
+    private float opacity = 1.0f; 
+   
+    private Color startColor = new Color(0, 78, 146);    
+    private Color endColor = new Color(0, 4, 40);       
+    private Color textColor = new Color(30, 41, 59);     
+    private Color accentColor = new Color(37, 99, 235);  
+    private Color successColor = new Color(34, 197, 94); 
 
     public LoginFrame() {
         setTitle("Sistem Manajemen Sekolah (SMS)");
@@ -137,7 +136,7 @@ public class LoginFrame extends JFrame {
         loginBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
         loginBtn.putClientProperty("JButton.buttonType", "roundRect");
 
-        // LOGIKA LOGIN TERBARU
+       
         loginBtn.addActionListener(e -> {
             String userIn = username.getText().trim();
             String passIn = new String(password.getPassword()).trim();

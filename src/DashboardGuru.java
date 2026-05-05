@@ -218,16 +218,13 @@ public class DashboardGuru extends JFrame {
     }
 
 
- /**
-     * Menu Tugas: Menampilkan daftar tugas dalam bentuk Card modern.
-     * Menggantikan sistem tabel lama agar UI lebih konsisten dengan bagian lain.
-     */
+
     void tugas() {
         content.removeAll();
         JPanel p = new JPanel(new BorderLayout(0, 20));
         p.setOpaque(false);
 
-        // --- Header Section ---
+        
         JPanel headerArea = new JPanel(new BorderLayout());
         headerArea.setOpaque(false);
         
@@ -235,7 +232,7 @@ public class DashboardGuru extends JFrame {
         h.setFont(new Font("Inter", Font.BOLD, 30));
         headerArea.add(h, BorderLayout.WEST);
 
-        // Tombol Tambah Tugas
+        
         JButton btnAdd = createModernBtn("+ Buat Tugas Baru", 0, 0);
         btnAdd.setPreferredSize(new Dimension(200, 45));
         btnAdd.addActionListener(e -> showAddTugasForm());
@@ -243,13 +240,12 @@ public class DashboardGuru extends JFrame {
 
         p.add(headerArea, BorderLayout.NORTH);
 
-        // --- Card List Section ---
-        // Panel utama untuk menampung card-card tugas
+        
         JPanel listPanel = new JPanel();
         listPanel.setLayout(new BoxLayout(listPanel, BoxLayout.Y_AXIS));
         listPanel.setOpaque(false);
 
-        // Mengambil data dari database melalui DAO
+       
         List<Tugas> listTugas = TugasDAO.getAllTugas();
         
         if (listTugas != null && !listTugas.isEmpty()) {
@@ -258,16 +254,16 @@ public class DashboardGuru extends JFrame {
                 listPanel.add(Box.createVerticalStrut(15)); // Jarak antar card
             }
         } else {
-            // Tampilan jika tidak ada data
+            
             showEmptyState(listPanel);
         }
 
-        // Wrap dalam ScrollPane agar bisa di-scroll jika tugas banyak
+        
         JScrollPane scroll = new JScrollPane(listPanel);
         scroll.setBorder(null);
         scroll.setOpaque(false);
         scroll.getViewport().setOpaque(false);
-        scroll.getVerticalScrollBar().setUnitIncrement(16); // Scroll lebih smooth
+        scroll.getVerticalScrollBar().setUnitIncrement(16); 
 
         p.add(scroll, BorderLayout.CENTER);
 
@@ -276,9 +272,7 @@ public class DashboardGuru extends JFrame {
         content.repaint();
     }
 
-    /**
-     * Membuat Card Tugas individual dengan fitur Hapus untuk Guru.
-     */
+   
     private JPanel createTugasCard(Tugas t) {
         JPanel card = new JPanel(new BorderLayout(20, 0));
         card.setBackground(Color.WHITE);
@@ -286,11 +280,11 @@ public class DashboardGuru extends JFrame {
             new javax.swing.border.LineBorder(new Color(235, 235, 235), 1, true),
             BorderFactory.createEmptyBorder(20, 25, 20, 25)
         ));
-        // Membatasi tinggi card agar tidak terlalu melar
+        
         card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 110));
         card.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        // Sisi Kiri: Informasi Tugas
+        
         JPanel infoPanel = new JPanel(new GridLayout(2, 1, 0, 5));
         infoPanel.setOpaque(false);
 
@@ -305,7 +299,7 @@ public class DashboardGuru extends JFrame {
         infoPanel.add(lblTitle);
         infoPanel.add(lblMeta);
 
-        // Sisi Kanan: Tombol Aksi
+       
         JPanel actionPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 15));
         actionPanel.setOpaque(false);
 
@@ -318,7 +312,7 @@ public class DashboardGuru extends JFrame {
         btnDelete.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnDelete.setPreferredSize(new Dimension(110, 35));
         
-        // Listener Hapus
+        
         btnDelete.addActionListener(e -> konfirmasiHapusTugas(t.getId()));
 
         actionPanel.add(btnDelete);
@@ -329,9 +323,7 @@ public class DashboardGuru extends JFrame {
         return card;
     }
 
-    /**
-     * Menampilkan pesan jika tidak ada tugas.
-     */
+    
     private void showEmptyState(JPanel panel) {
         panel.setLayout(new GridBagLayout());
         JLabel emptyLabel = new JLabel("Belum ada tugas yang dibuat.");
@@ -347,18 +339,18 @@ public class DashboardGuru extends JFrame {
     dialog.setSize(550, 600);
     dialog.setLocationRelativeTo(this);
 
-    // Panel Utama dengan Sudut Tumpul dan Outline Biru
+    
     JPanel p = new JPanel(null) {
         @Override
         protected void paintComponent(Graphics g) {
             Graphics2D g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             
-            // 1. Gambar Background Putih
+            
             g2.setColor(Color.WHITE);
             g2.fillRoundRect(0, 0, getWidth(), getHeight(), 30, 30); 
             
-            // 2. Gambar Outline Biru
+            
             g2.setColor(new Color(0, 123, 255)); // Warna Biru Modern
             g2.setStroke(new BasicStroke(2));    // Ketebalan garis 2px
             g2.drawRoundRect(1, 1, getWidth() - 2, getHeight() - 2, 30, 30);
@@ -369,7 +361,7 @@ public class DashboardGuru extends JFrame {
     p.setOpaque(false);
     p.setBorder(BorderFactory.createEmptyBorder(30, 40, 30, 40));
 
-    // --- Tombol Close (X) ---
+   
     JButton btnClose = new JButton("✕");
     btnClose.setBounds(500, 15, 30, 30);
     btnClose.setFont(new Font("Inter", Font.BOLD, 18));
@@ -380,7 +372,7 @@ public class DashboardGuru extends JFrame {
     btnClose.addActionListener(e -> dialog.dispose());
     p.add(btnClose);
 
-    // Header Title
+    
     JLabel h = new JLabel("Input Tugas Baru");
     h.setFont(new Font("Inter", Font.BOLD, 24));
     h.setBounds(40, 30, 300, 35);
@@ -388,7 +380,7 @@ public class DashboardGuru extends JFrame {
 
     int startY = 90, gap = 95;
 
-    // Judul Tugas
+   
     JLabel l1 = new JLabel("Judul Tugas");
     l1.setFont(new Font("Inter", Font.BOLD, 14));
     l1.setBounds(40, startY, 300, 20);
@@ -398,7 +390,7 @@ public class DashboardGuru extends JFrame {
     txtJudul.setBounds(40, startY + 25, 470, 45);
     p.add(txtJudul);
 
-    // Deskripsi
+    
     JLabel l2 = new JLabel("Deskripsi / Topik");
     l2.setFont(new Font("Inter", Font.BOLD, 14));
     l2.setBounds(40, startY + gap, 300, 20);
@@ -408,7 +400,7 @@ public class DashboardGuru extends JFrame {
     txtDesc.setBounds(40, startY + gap + 25, 470, 45);
     p.add(txtDesc);
 
-    // Deadline
+    
     JLabel l3 = new JLabel("Tenggat Waktu (YYYY-MM-DD)");
     l3.setFont(new Font("Inter", Font.BOLD, 14));
     l3.setBounds(40, startY + (gap * 2), 300, 20);
@@ -419,7 +411,7 @@ public class DashboardGuru extends JFrame {
     txtDeadline.setBounds(40, startY + (gap * 2) + 25, 470, 45);
     p.add(txtDeadline);
 
-    // Tombol Simpan
+    
     JButton save = createModernBtn("Simpan Tugas", 40, 490);
     save.setSize(470, 55);
     save.addActionListener(e -> {
@@ -451,28 +443,25 @@ public class DashboardGuru extends JFrame {
     dialog.setVisible(true);
 }
 
-  /**
-     * Konfirmasi Hapus Tugas dengan gaya Card modern, sudut tumpul, dan outline merah.
-     */
+ 
     private void konfirmasiHapusTugas(int id) {
         JDialog confirmDialog = new JDialog(this, "", true);
         confirmDialog.setUndecorated(true);
         confirmDialog.setSize(400, 250);
         confirmDialog.setLocationRelativeTo(this);
-        confirmDialog.setBackground(new Color(0, 0, 0, 0)); // Transparan agar sudut tumpul terlihat
-
-        // Panel Utama dengan Sudut Tumpul dan Outline Merah
+        confirmDialog.setBackground(new Color(0, 0, 0, 0)); 
+       
         JPanel p = new JPanel(null) {
             @Override
             protected void paintComponent(Graphics g) {
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
                 
-                // Background Putih
+               
                 g2.setColor(Color.WHITE);
                 g2.fillRoundRect(0, 0, getWidth(), getHeight(), 30, 30);
                 
-                // Outline Merah (Danger)
+                
                 g2.setColor(new Color(220, 53, 69)); 
                 g2.setStroke(new BasicStroke(2)); // Ketebalan garis 2px
                 g2.drawRoundRect(1, 1, getWidth()-2, getHeight()-2, 30, 30);
@@ -482,7 +471,7 @@ public class DashboardGuru extends JFrame {
         };
         p.setOpaque(false);
 
-        // Icon Tong Sampah
+        
         JLabel icon = new JLabel("🗑", SwingConstants.CENTER);
         icon.setFont(new Font("Segoe UI", Font.PLAIN, 45));
         icon.setForeground(new Color(220, 53, 69));
@@ -500,24 +489,24 @@ public class DashboardGuru extends JFrame {
         sub.setBounds(0, 120, 400, 20);
         p.add(sub);
 
-        // Tombol Batal
+       
         JButton btnCancel = createDialogBtn("Batal", new Color(241, 245, 249), Color.BLACK, 50, 170);
         btnCancel.addActionListener(e -> confirmDialog.dispose());
         p.add(btnCancel);
 
-        // Tombol Ya, Hapus
+        
         JButton btnYes = createDialogBtn("Ya, Hapus", new Color(220, 53, 69), Color.WHITE, 210, 170);
         btnYes.addActionListener(e -> {
-            // Memanggil DAO untuk menghapus data di database
+            
             boolean success = dao.TugasDAO.deleteTugas(id);
             confirmDialog.dispose();
             
             if (success) {
-                // Tampilkan Status Sukses (Garis Hijau)
+                
                 showStatusDialog("Berhasil!", "Data telah dihapus dari database.", new Color(40, 167, 69), "✅");
-                tugas(); // Refresh tampilan list tugas di dashboard
+                tugas(); 
             } else {
-                // Tampilkan Status Gagal (Garis Merah)
+                
                 showStatusDialog("Gagal!", "Data gagal dihapus dari database.", new Color(220, 53, 69), "❌");
             }
         });
@@ -527,9 +516,7 @@ public class DashboardGuru extends JFrame {
         confirmDialog.setVisible(true);
     }
 
-    /**
-     * Dialog status untuk memberikan feedback visual (Berhasil/Gagal) dengan Outline.
-     */
+    
     private void showStatusDialog(String titleText, String msg, Color themeColor, String iconSymbol) {
         JDialog statusDialog = new JDialog(this, "", true);
         statusDialog.setUndecorated(true);
@@ -543,11 +530,11 @@ public class DashboardGuru extends JFrame {
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
                 
-                // Background Putih
+               
                 g2.setColor(Color.WHITE);
                 g2.fillRoundRect(0, 0, getWidth(), getHeight(), 20, 20);
                 
-                // Outline sesuai tema (Hijau/Merah)
+              
                 g2.setColor(themeColor);
                 g2.setStroke(new BasicStroke(3)); 
                 g2.drawRoundRect(1, 1, getWidth()-3, getHeight()-3, 20, 20);
@@ -575,7 +562,7 @@ public class DashboardGuru extends JFrame {
         message.setBounds(25, 105, 300, 40);
         p.add(message);
 
-        // Menutup otomatis setelah 2 detik
+      
         javax.swing.Timer timer = new javax.swing.Timer(2000, e -> statusDialog.dispose());
         timer.setRepeats(false);
         timer.start();
@@ -584,7 +571,7 @@ public class DashboardGuru extends JFrame {
         statusDialog.setVisible(true);
     }
 
-// Helper method untuk tombol dialog agar kode lebih bersih
+
 private JButton createDialogBtn(String text, Color bg, Color fg, int x, int y) {
     JButton btn = new JButton(text) {
         @Override
@@ -607,7 +594,7 @@ private JButton createDialogBtn(String text, Color bg, Color fg, int x, int y) {
     return btn;
 }
     
-    // ABSENSI 
+   
     void absensi() { 
         content.removeAll();
         JPanel p = new JPanel(null);
@@ -683,7 +670,7 @@ private JButton createDialogBtn(String text, Color bg, Color fg, int x, int y) {
         content.revalidate(); content.repaint();
     }
 
-    // FITUR PENGUMUMAN
+   
     void pengumuman() { 
         content.removeAll();
         JPanel p = new JPanel(null);
@@ -737,14 +724,13 @@ private JButton createDialogBtn(String text, Color bg, Color fg, int x, int y) {
         content.revalidate(); content.repaint();
     }
 
-    // FITUR NILAI
-    // ================= FITUR INPUT NILAI GURU =================
+   
 void nilai() {
     content.removeAll();
     content.setLayout(new BorderLayout(20, 20));
-    content.setBackground(new Color(248, 249, 250)); // Background modern abu-abu muda
+    content.setBackground(new Color(248, 249, 250)); 
 
-    // --- HEADER SECTION ---
+   
     JPanel headerPanel = new JPanel(new BorderLayout());
     headerPanel.setOpaque(false);
     headerPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -754,7 +740,7 @@ void nilai() {
     title.setForeground(new Color(33, 37, 41));
     headerPanel.add(title, BorderLayout.WEST);
 
-    // Tombol Atas Biru Cerah untuk pemicu Dialog
+   
     JButton btnShowInput = createModernBtn("+ Beri Nilai Baru", 0, 0);
     btnShowInput.setBackground(new Color(13, 110, 253));
     btnShowInput.setPreferredSize(new Dimension(200, 45));
@@ -763,7 +749,7 @@ void nilai() {
 
     content.add(headerPanel, BorderLayout.NORTH);
 
-    // --- TABLE SECTION (MODERN & BERWARNA) ---
+    
     String[] columns = {"ID SUBMISSION", "JUDUL TUGAS", "LINK / JAWABAN SISWA", "STATUS", "NILAI AKHIR"};
     DefaultTableModel model = new DefaultTableModel(columns, 0) {
         @Override
@@ -773,7 +759,7 @@ void nilai() {
     JTable table = new JTable(model);
     setupColorfulTable(table);
 
-    // Ambil data dari database tanpa kolom nama siswa
+    
     try {
         java.sql.Connection conn = config.Koneksi.getConnection();
         String sql = "SELECT p.id_pengumpulan, t.judul, p.jawaban, p.nilai " +
@@ -817,7 +803,7 @@ void nilai() {
     content.repaint();
 }
 
-// --- DIALOG INPUT NILAI (Gaya Card dengan Outline Biru) ---
+
 private void showInputNilaiDialog() {
     JDialog dialog = new JDialog(this, "", true);
     dialog.setUndecorated(true);
@@ -831,11 +817,10 @@ private void showInputNilaiDialog() {
             Graphics2D g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             
-            // Background putih bersih
+            
             g2.setColor(Color.WHITE);
             g2.fillRoundRect(0, 0, getWidth(), getHeight(), 30, 30);
-            
-            // Outline Biru Modern 3px
+          
             g2.setColor(new Color(13, 110, 253)); 
             g2.setStroke(new BasicStroke(3));
             g2.drawRoundRect(1, 1, getWidth()-3, getHeight()-3, 30, 30);
@@ -879,7 +864,7 @@ private void showInputNilaiDialog() {
     txtNilai.setBounds(40, y + 120, 410, 45);
     p.add(txtNilai);
 
-    // Tombol Simpan Nilai
+    
     JButton save = createModernBtn("Simpan Nilai", 40, 320);
     save.setSize(410, 50);
     save.setBackground(new Color(13, 110, 253));
@@ -890,7 +875,7 @@ private void showInputNilaiDialog() {
                 return;
             }
 
-            // Membersihkan teks jika user mengetik "SUB-12" menjadi "12"
+           
             int id = Integer.parseInt(txtId.getText().toUpperCase().replace("SUB-", "").trim());
             int n = Integer.parseInt(txtNilai.getText());
             
@@ -901,8 +886,8 @@ private void showInputNilaiDialog() {
 
             dao.PengumpulanDAO.beriNilai(id, n);
             dialog.dispose();
-            showModernSuccess(); // Method notifikasi sukses
-            nilai(); // Refresh tabel secara otomatis
+            showModernSuccess(); 
+            nilai(); 
             
         } catch (NumberFormatException ex) {
             showCustomMessage("Input Salah", "Gunakan format angka saja!", new Color(220, 53, 69));
@@ -916,7 +901,7 @@ private void showInputNilaiDialog() {
     dialog.setVisible(true);
 }
 
-// --- HELPER STYLING TABEL BERWARNA ---
+
 private void setupColorfulTable(JTable table) {
     table.setRowHeight(50);
     table.setFont(new Font("Inter", Font.PLAIN, 14));
@@ -939,16 +924,16 @@ private void setupColorfulTable(JTable table) {
             if (!isSelected) {
                 c.setBackground(row % 2 == 0 ? Color.WHITE : new Color(252, 252, 252));
                 
-                if (column == 3) { // Kolom Status
+                if (column == 3) { 
                     if ("PENDING".equals(value)) {
-                        setForeground(new Color(220, 53, 69)); // Merah
+                        setForeground(new Color(220, 53, 69)); 
                         setFont(getFont().deriveFont(Font.BOLD));
                     } else {
-                        setForeground(new Color(25, 135, 84)); // Hijau
+                        setForeground(new Color(25, 135, 84)); 
                         setFont(getFont().deriveFont(Font.BOLD));
                     }
-                } else if (column == 4) { // Kolom Nilai
-                    setForeground(new Color(13, 110, 253)); // Biru
+                } else if (column == 4) { 
+                    setForeground(new Color(13, 110, 253)); 
                     setFont(getFont().deriveFont(Font.BOLD, 15f));
                 } else {
                     setForeground(new Color(33, 37, 41));
@@ -960,7 +945,7 @@ private void setupColorfulTable(JTable table) {
     });
 }
 
-    // --- UTILS UI ---
+   
     private JPanel createFormCard(int w, int h) {
         JPanel card = new JPanel(null) {
             @Override

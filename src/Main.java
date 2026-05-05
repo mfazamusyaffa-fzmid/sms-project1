@@ -49,7 +49,7 @@ public class Main {
         }
     }
 
-    // ================= MENU GURU =================
+    
     public static void menuGuru() {
         int pilih;
 
@@ -66,7 +66,7 @@ public class Main {
 
             switch (pilih) {
 
-                // ===== TUGAS =====
+                
                 case 1:
                     input.nextLine();
 
@@ -91,7 +91,7 @@ public class Main {
                     }
                     break;
 
-                // ===== ABSENSI =====
+                
                 case 2:
                     input.nextLine();
 
@@ -139,7 +139,7 @@ public class Main {
                     }
                     break;
 
-                // ===== PENGUMUMAN =====
+                
                 case 3:
                     input.nextLine();
 
@@ -165,12 +165,12 @@ public class Main {
                     }
                     break;
 
-                // ===== LIHAT PENGUMPULAN =====
+                
                 case 4:
                     PengumpulanDAO.tampilPengumpulan();
                     break;
 
-                // ===== NILAI =====
+                
                 case 5:
                     System.out.print("ID Pengumpulan: ");
                     int idP = input.nextInt();
@@ -192,7 +192,7 @@ public class Main {
         } while (pilih != 0);
     }
 
-    // ================= MENU SISWA =================
+   
     public static void menuSiswa() {
         int pilih;
 

@@ -166,7 +166,7 @@ public class DashboardSiswa extends JFrame {
         return b;
     }
 
-    // --- HOME SECTION ---
+    
     void home() {
         content.removeAll();
         JPanel p = new JPanel(null);
@@ -346,7 +346,7 @@ public class DashboardSiswa extends JFrame {
         content.revalidate(); content.repaint();
     }
 
-    // ================== PERBAIKAN FITUR KUMPUL TUGAS (CLASSROOM STYLE) ==================
+
     void kumpulTugas() {
         content.removeAll();
         JPanel p = new JPanel(new BorderLayout(0, 20));
@@ -369,7 +369,7 @@ public class DashboardSiswa extends JFrame {
 
         new Thread(() -> {
             try (Connection conn = Koneksi.getConnection()) {
-                // Ambil daftar tugas
+           
                 String sqlTugas = "SELECT * FROM tugas ORDER BY id_tugas DESC";
                 PreparedStatement psTugas = conn.prepareStatement(sqlTugas);
                 ResultSet rsTugas = psTugas.executeQuery();
@@ -379,7 +379,7 @@ public class DashboardSiswa extends JFrame {
                     String judul = rsTugas.getString("judul");
                     String deskripsi = rsTugas.getString("deskripsi");
 
-                    // Cek apakah siswa sudah mengumpulkan tugas ini
+                  
                     String sqlCek = "SELECT * FROM pengumpulan_tugas WHERE id_tugas = ? AND id_siswa = ?";
                     PreparedStatement psCek = conn.prepareStatement(sqlCek);
                     psCek.setInt(1, idTugas);
@@ -396,7 +396,7 @@ public class DashboardSiswa extends JFrame {
                     final boolean finalSudah = sudahKumpul;
                     final String finalJawab = jawabanLama;
 
-                    // Buat Card (Kotak Tumpul)
+                   
                     JPanel taskCard = createTaskBox(judul, deskripsi, finalSudah, () -> {
                         tampilkanFormInput(idTugas, judul, finalJawab, finalSudah);
                     });
@@ -548,7 +548,7 @@ public class DashboardSiswa extends JFrame {
         content.revalidate();
         content.repaint();
     }
-    // =======================================================================================
+    
 
     void cekAbsensi() {
         content.removeAll();

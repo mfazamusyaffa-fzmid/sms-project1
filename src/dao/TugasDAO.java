@@ -8,7 +8,7 @@ import java.util.List;
 
 public class TugasDAO {
 
-    // 1. SELECT untuk GUI (Card List)
+   
     public static List<Tugas> getAllTugas() {
         List<Tugas> list = new ArrayList<>();
         String sql = "SELECT id_tugas, judul, deskripsi, deadline FROM tugas";
@@ -31,7 +31,7 @@ public class TugasDAO {
         return list;
     }
 
-    // 2. SELECT untuk Console (Memperbaiki error di Main.java baris 212 & 218)
+    
     public static void tampilTugas() {
         List<Tugas> list = getAllTugas();
         System.out.println("\n=== DATA TUGAS ===");
@@ -48,9 +48,9 @@ public class TugasDAO {
         }
     }
 
-    // 3. DELETE (Menghapus tugas berdasarkan ID)
+   
     public static boolean deleteTugas(int id) {
-    // Pastikan query menggunakan nama kolom yang benar sesuai database Anda (id_tugas)
+   
     String sql = "DELETE FROM tugas WHERE id_tugas = ?";
     
     try (Connection conn = config.Koneksi.getConnection();
@@ -59,7 +59,7 @@ public class TugasDAO {
         ps.setInt(1, id);
         int rowsAffected = ps.executeUpdate();
         
-        // Debugging: Cetak ke console untuk memastikan apakah ada baris yang terhapus
+       
         System.out.println("DEBUG: Menghapus ID " + id + " | Baris terhapus: " + rowsAffected);
         
         return rowsAffected > 0;
@@ -71,7 +71,7 @@ public class TugasDAO {
     }
 }
 
-    // 4. INSERT (Menambah tugas baru)
+   
     public static boolean insertTugas(Tugas tugas) {
         String sql = "INSERT INTO tugas (id_guru, judul, deskripsi, deadline) VALUES (?, ?, ?, ?)";
         try (Connection conn = Koneksi.getConnection();
